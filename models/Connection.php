@@ -4,6 +4,14 @@
 
         protected $conn;
         private $config="conf.json";
+        private static $instance = null;
+
+        public static function getInstance(){
+            if(self::$instance == null){
+                self::$instance = new Connection();
+            }
+            return self::$instance;
+        }
 
         public function __construct(){
             $this->makeconnection();
@@ -22,5 +30,11 @@
 
         public function __destruct(){
             $this->conn=null;
+        }
+
+        private function __clone(){}
+
+        public function __wakeup(){
+            throw new Exception ("No se puede");
         }
     }
